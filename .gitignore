@@ -1,0 +1,66 @@
+# =============================================================================
+# stm32f4-l3gd20-tinyml .gitignore
+# Large firmware packages, raw datasets, and oversized models belong in
+# GitHub Releases rather than Git history.
+# =============================================================================
+
+# STM32 / CMake / CubeIDE build artifacts
+build/
+**/build/
+Debug/
+Release/
+*.elf
+*.hex
+*.bin
+*.map
+*.o
+*.obj
+*.a
+*.d
+*.su
+*.cyclo
+*.list
+
+# Python cache & virtual environments
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Raw capture data, large CSV datasets & transient logs
+training/data/
+*.csv
+*.npy
+*.npz
+*.parquet
+*.log
+gyro_analysis_summary.txt
+
+# Oversized model checkpoints (keep only final quantized models < 5 MB in models/)
+*.ckpt
+*.pt
+*.pth
+*.h5
+*.onnx
+
+# IDE / editor (explicitly keep launch.json and tasks.json for reproducible debug/verify)
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# CubeMX / local metadata
+*.ioc
+*.mxproject
+AGENTS.md
+
+# OS files
+.DS_Store
+Thumbs.db
